@@ -4,7 +4,11 @@ Main tables: customers, orders, reviews, restaurants.
 """
 
 # You can use this in the form: ask_int("Please enter the customer id: ") and it will gather the user input safely for you
-from db import ask_int
+from db import ask_int, get_connection
+from pathlib import Path
+import sqlite3
+DB_PATH = Path("leeds_eats.db")
+conn = get_connection()
 
 
 def find_customer(conn):
@@ -13,7 +17,11 @@ def find_customer(conn):
     Asks for an email and shows that customer's ID, name, postcode, phone
     and the date they joined. If nobody has that email, says so.
     """
-    print("Not written yet.")
+    query = "SELECT name, customer_id, postcode, phone FROM customers WHERE email = ?;"
+    emailinp = input("enter email to search for: ")
+    results = conn.execute(query, (emailinp,)).fetchall()
+    for names, ids, postcode, phones in results:
+        print(f"  {names} {ids} ({postcode}) {phones}")
 
 
 def customer_order_history(conn):
@@ -23,6 +31,7 @@ def customer_order_history(conn):
     restaurant name, time and status, newest first. If the customer has no
     orders, says so.
     """
+    query = 
     print("Not written yet.")
 
 
@@ -61,3 +70,5 @@ MENU = [
     ("Average rating per restaurant", average_rating_per_restaurant),
     ("Delete a customer account", delete_customer_account),
 ]
+
+find_customer(conn)
